@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const MyApp());
+void main(){
+  runApp(MyApp());
 }
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -11,59 +12,116 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-      body: Stack(
-        children: [
-          Align(
-            alignment: Alignment.topCenter,
-            child: Padding(
-              padding: const EdgeInsets.only(top: 30),
-              child: Text("Get Started",
-              style: TextStyle(color: Color.fromARGB(255, 37, 78, 39),
-              fontSize: 24, fontWeight: FontWeight.bold),
-              textAlign: TextAlign.center,),
-            ),
-          ),
-          Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(20.0),
-                child: Row(
-                  children: [
-                    TextFormField(
-                          decoration: InputDecoration(
-                            labelText: "Full Name:",
-                            hintText: "Enter Your Full Name"
-                          ),
-                    ),
-                    
-                  ],
-                ),
-              )
-            ],
-          ),
-          Expanded(
-            child: Center(
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Color.fromARGB(255, 35, 117, 39),
-                foregroundColor: Colors.white,
-                elevation: 5,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))
+        body: Stack(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 30),
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: Text("Get Started",
+                style: TextStyle(color: Color.fromARGB(255, 5, 99, 8),
+                fontSize: 24, fontWeight: FontWeight.bold),),
               ),
-              onPressed: () {},
-              child: Text("Sign Up",
-              style: TextStyle(fontWeight: FontWeight.bold),),
             ),
-          ),
-          ),
-          
-          // Align(
-          //   alignment: Alignment.center,
-          //   child: Text("Sign up with"),
-          //   ),
-          
-        ],
-      ),
+           
+            Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 300,
+                    height: 200,
+                    margin: EdgeInsets.only(bottom: 20),
+                    decoration: BoxDecoration(
+                      image: DecorationImage(image: AssetImage("asserts/16845.jpg"),
+                      fit: BoxFit.cover, ),borderRadius: BorderRadius.circular(10)
+                      
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                        labelText: "Full Name",
+                        hintText: "Enter your full name",
+                        border: OutlineInputBorder()
+                      ),
+
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.all(8),
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                        labelText: "Email",
+                        hintText: "Enter your email address",
+                        border: OutlineInputBorder()
+                      ),
+                      keyboardType: TextInputType.emailAddress,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: TextFormField(
+                      obscureText: true,
+                      decoration: InputDecoration(
+                        labelText: "Password",
+                        hintText: "Enter your passowrd",
+                        border: OutlineInputBorder()
+                      ),
+                    ),
+                  ),
+                  
+                  Container(
+                    padding: EdgeInsets.all(8),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Text("I agree to the processing of"),
+                        Text(" Personal Data",
+                        style: TextStyle(color: Color.fromARGB(255, 28, 112, 31)),)
+                      ],
+                    ),
+                  ),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Color.fromARGB(255, 19, 109, 22),
+                          foregroundColor: Colors.white,
+                          elevation: 5
+                        ),
+                        onPressed: () {},
+                        child: Text("Sign in",
+                        style: TextStyle(fontSize: 20),),
+                      ),
+                    ),
+                  ),
+                  Container(
+                    margin: EdgeInsets.symmetric(vertical: 25),
+                    child: Text("Sign up with"),
+                    ),
+                  Container(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text("Already have an account? "),
+                        TextButton(
+                          child: Text("Sign in",
+                          style: TextStyle(color: Color.fromARGB(255, 4, 117, 8)),),
+                          onPressed: () {},
+                        )
+                      ],
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -1,4 +1,4 @@
-# try_app
+# Flutter
 
 A new Flutter project.
 
